@@ -106,7 +106,7 @@
 <body class="text-slate-800 antialiased" data-lang="bn">
 
 <!-- HEADER -->
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-emerald-100/90 shadow-[0_4px_20px_-4px_rgba(5,150,105,0.08)] transition-all">
+<header class="sticky top-0 z-50 bg-white border-b border-emerald-100 shadow-[0_4px_20px_-4px_rgba(5,150,105,0.08)] transition-all">
   <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
     
     <!-- Logo -->
@@ -119,10 +119,10 @@
     </button>
     
     <!-- Desktop Menu -->
-    <nav class="hidden xl:flex items-center gap-1 bg-slate-50/90 p-1 rounded-full border border-emerald-100/80">
+    <nav class="hidden xl:flex items-center gap-1 bg-slate-50 p-1 rounded-full border border-emerald-100/80">
       <button class="nav-tab active text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="home">Home</button>
       <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="courses">Courses</button>
-      <button class="nav-tab text-[13px] font-bold text-orange-600 bg-orange-50/90 hover:bg-orange-100 px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="demo">Free Demo</button>
+      <button class="nav-tab text-[13px] font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="demo">Free Demo</button>
       <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="gallery">Gallery</button>
       <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="testimonials">Testimonials</button>
       <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener" class="text-[13px] font-semibold text-emerald-800 hover:text-emerald-950 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap inline-flex items-center gap-1">
@@ -141,31 +141,31 @@
       <a href="https://english-spur.github.io/Official-Website/index.html" target="_blank" rel="noopener" class="hidden xl:inline-flex items-center gap-1.5 text-[13px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-full shadow-sm hover:shadow transition whitespace-nowrap">
         <span>About Us</span>
       </a>
-      <button id="langToggle" class="lang-toggle px-3 py-1.5 text-xs font-bold rounded-full border border-emerald-200 bg-emerald-50/70 text-emerald-900 hover:bg-emerald-100 transition whitespace-nowrap">
+      <button id="langToggle" class="lang-toggle px-3 py-1.5 text-xs font-bold rounded-full border border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition whitespace-nowrap">
         <span class="bn-active">বাংলা</span><span class="en-active">EN</span>
       </button>
-      <button id="mobileMenuBtn" class="xl:hidden p-2 rounded-xl border border-emerald-100 bg-emerald-50/60 text-emerald-900 hover:bg-emerald-100 transition focus:outline-none" aria-label="Toggle Menu">
+      <button id="mobileMenuBtn" class="xl:hidden p-2 rounded-xl border border-emerald-100 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition focus:outline-none" aria-label="Toggle Menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
   </div>
 
   <!-- Mobile Menu -->
-  <div id="mobileMenu" class="hidden xl:hidden absolute top-full left-0 w-full bg-white/98 backdrop-blur-xl border-b border-emerald-100 shadow-2xl px-4 py-4 space-y-1.5 max-h-[80vh] overflow-y-auto">
-    <button class="nav-tab active block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="home">Home</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="courses">Courses</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-orange-600 bg-orange-50/80 hover:bg-orange-100" data-tab="demo">Free Demo</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="gallery">Gallery</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="testimonials">Testimonials</button>
-    <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener" class="flex items-center justify-between w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-800 bg-emerald-50/60 hover:bg-emerald-100">
+  <div id="mobileMenu" class="hidden xl:hidden fixed inset-x-0 top-16 sm:top-[72px] z-50 bg-white border-b-2 border-emerald-200 shadow-2xl px-4 py-4 space-y-1.5 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+    <button class="nav-tab active block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50" data-tab="home">Home</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50" data-tab="courses">Courses</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-orange-700 bg-orange-50 hover:bg-orange-100" data-tab="demo">Free Demo</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50" data-tab="gallery">Gallery</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50" data-tab="testimonials">Testimonials</button>
+    <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener" class="flex items-center justify-between w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-900 bg-emerald-50 hover:bg-emerald-100">
       <span>Reviews</span>
       <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
     </a>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="career">Career</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="donation">Donation</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="social">Social</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="portfolio">Portfolio</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="contact">Contact</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50" data-tab="career">Career</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50" data-tab="donation">Donation</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50" data-tab="social">Social</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50" data-tab="portfolio">Portfolio</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-emerald-50" data-tab="contact">Contact</button>
     <div class="pt-2">
       <a href="https://english-spur.github.io/Official-Website/index.html" target="_blank" rel="noopener" class="flex items-center justify-center w-full px-4 py-3 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm">
         About English Spur
