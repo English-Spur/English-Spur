@@ -31,11 +31,16 @@
   .tab-content.active { display:block; animation:fadeIn .4s cubic-bezier(0.4, 0, 0.2, 1); }
   @keyframes fadeIn { from{opacity:0;transform:translateY(15px)} to{opacity:1;transform:translateY(0)} }
   
-  .nav-tab.active { color:#059669; font-weight: 700; }
-  .nav-tab.active::after {
-    content: ''; display: block; width: 100%; height: 3px; background: #10B981; border-radius: 999px; margin-top: 4px; animation: expandWidth 0.3s ease-out forwards;
+  .nav-tab {
+    position: relative;
+    transition: all 0.2s ease;
   }
-  @keyframes expandWidth { from { width: 0; } to { width: 100%; } }
+  .nav-tab.active {
+    color: #059669 !important;
+    background-color: #ecfdf5 !important;
+    font-weight: 700 !important;
+    box-shadow: inset 0 0 0 1px #a7f3d0;
+  }
 
   .lang-toggle .bn-active, .lang-toggle .en-active { display:none; }
   body[data-lang="bn"] .lang-toggle .bn-active { display:inline; }
@@ -101,63 +106,71 @@
 <body class="text-slate-800 antialiased" data-lang="bn">
 
 <!-- HEADER -->
-<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-emerald-100 shadow-sm transition-all">
-  <div class="max-w-[1400px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-emerald-100/90 shadow-[0_4px_20px_-4px_rgba(5,150,105,0.08)] transition-all">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
     
     <!-- Logo -->
-    <button onclick="switchTab('home')" class="flex items-center gap-1.5 sm:gap-2 shrink-0 group">
-      <img src="logo.png" alt="English Spur Logo" class="h-8 sm:h-10 md:h-12 w-auto object-contain group-hover:scale-105 transition-transform drop-shadow-sm">
-      <div class="text-lg sm:text-xl md:text-2xl font-black tracking-tight flex items-center gap-1">
-        <span class="text-emerald-800 group-hover:text-emerald-600 transition">ENGLISH</span> 
+    <button onclick="switchTab('home')" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group focus:outline-none">
+      <img src="logo.png" alt="English Spur Logo" class="h-8 sm:h-10 w-auto object-contain group-hover:scale-105 transition-transform">
+      <div class="text-base sm:text-xl font-black tracking-tight flex items-center gap-1 leading-none">
+        <span class="text-emerald-900 group-hover:text-emerald-700 transition">ENGLISH</span> 
         <span class="text-emerald-500 group-hover:text-emerald-400 transition">SPUR</span>
       </div>
     </button>
     
     <!-- Desktop Menu -->
-    <nav class="hidden xl:flex items-center gap-4">
-      <button class="nav-tab active text-sm font-semibold text-slate-500 hover:text-brand transition whitespace-nowrap" data-tab="home">Home</button>
-      <button class="nav-tab text-sm font-semibold text-slate-500 hover:text-brand transition whitespace-nowrap" data-tab="courses">Courses</button>
-      <button class="nav-tab text-sm font-bold text-orange-500 hover:text-orange-600 transition whitespace-nowrap" data-tab="demo">Book Free Demo</button>
-      <button class="nav-tab text-sm font-semibold text-slate-500 hover:text-brand transition whitespace-nowrap" data-tab="gallery">Gallery</button>
-      <button class="nav-tab text-sm font-semibold text-slate-500 hover:text-brand transition whitespace-nowrap" data-tab="testimonials">Testimonials</button>
-      <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener" class="text-sm font-extrabold text-violet-700 bg-violet-50 hover:bg-violet-100 border border-violet-200 px-3 py-1.5 rounded-full transition whitespace-nowrap">Students Review</a>
-      <button class="nav-tab text-sm font-semibold text-slate-500 hover:text-brand transition whitespace-nowrap" data-tab="career">Career</button>
-      <button class="nav-tab text-sm font-semibold text-slate-500 hover:text-brand transition whitespace-nowrap" data-tab="donation">Donation</button>
-      <button class="nav-tab text-sm font-semibold text-slate-500 hover:text-brand transition whitespace-nowrap" data-tab="social">Social</button>
-      <button class="nav-tab text-sm font-semibold text-slate-500 hover:text-brand transition whitespace-nowrap" data-tab="portfolio">Portfolio</button>
-      <button class="nav-tab text-sm font-semibold text-slate-500 hover:text-brand transition whitespace-nowrap" data-tab="contact">Contact</button>
+    <nav class="hidden xl:flex items-center gap-1 bg-slate-50/90 p-1 rounded-full border border-emerald-100/80">
+      <button class="nav-tab active text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="home">Home</button>
+      <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="courses">Courses</button>
+      <button class="nav-tab text-[13px] font-bold text-orange-600 bg-orange-50/90 hover:bg-orange-100 px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="demo">Free Demo</button>
+      <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="gallery">Gallery</button>
+      <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="testimonials">Testimonials</button>
+      <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener" class="text-[13px] font-semibold text-emerald-800 hover:text-emerald-950 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap inline-flex items-center gap-1">
+        <span>Reviews</span>
+        <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+      <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="career">Career</button>
+      <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="donation">Donation</button>
+      <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="social">Social</button>
+      <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="portfolio">Portfolio</button>
+      <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="contact">Contact</button>
     </nav>
 
     <!-- Right Side Controls -->
-    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-      <a href="https://english-spur.github.io/Official-Website/index.html" target="_blank" class="hidden xl:flex text-sm font-bold text-white bg-brand px-4 py-2 rounded-full hover:bg-emerald-700 shadow-md hover:shadow-lg transition items-center gap-1 whitespace-nowrap">
-        About Us
+    <div class="flex items-center gap-2 shrink-0">
+      <a href="https://english-spur.github.io/Official-Website/index.html" target="_blank" rel="noopener" class="hidden xl:inline-flex items-center gap-1.5 text-[13px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-full shadow-sm hover:shadow transition whitespace-nowrap">
+        <span>About Us</span>
       </a>
-      <button id="langToggle" class="lang-toggle px-2.5 py-1.5 text-xs font-bold rounded-full border border-emerald-200 text-emerald-800 hover:bg-emerald-50 transition whitespace-nowrap">
+      <button id="langToggle" class="lang-toggle px-3 py-1.5 text-xs font-bold rounded-full border border-emerald-200 bg-emerald-50/70 text-emerald-900 hover:bg-emerald-100 transition whitespace-nowrap">
         <span class="bn-active">বাংলা</span><span class="en-active">EN</span>
       </button>
-      <button id="mobileMenuBtn" class="xl:hidden p-1.5 sm:p-2 rounded-lg text-slate-600 hover:bg-emerald-50 transition focus:outline-none">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <button id="mobileMenuBtn" class="xl:hidden p-2 rounded-xl border border-emerald-100 bg-emerald-50/60 text-emerald-900 hover:bg-emerald-100 transition focus:outline-none" aria-label="Toggle Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
   </div>
 
   <!-- Mobile Menu -->
-  <div id="mobileMenu" class="hidden xl:hidden absolute top-full left-0 w-full bg-white border-b border-emerald-100 shadow-xl px-4 py-4 space-y-1 max-h-[80vh] overflow-y-auto">
-    <button class="nav-tab active block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-50 text-brand" data-tab="home">Home</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50" data-tab="courses">Courses</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-orange-500 bg-orange-50" data-tab="demo">Book Free Demo</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50" data-tab="gallery">Gallery</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50" data-tab="testimonials">Testimonials</button>
-    <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-extrabold text-violet-700 bg-violet-50 hover:bg-violet-100 border border-violet-200">Students Review</a>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50" data-tab="career">Career</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50" data-tab="donation">Donation</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50" data-tab="social">Social</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50" data-tab="portfolio">Portfolio</button>
-    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50" data-tab="contact">Contact</button>
-    <a href="https://english-spur.github.io/Official-Website/index.html" target="_blank" class="flex items-center justify-between w-full px-4 py-3 rounded-xl text-sm font-bold text-white bg-brand hover:bg-emerald-700 mt-2">
-      About English Spur
+  <div id="mobileMenu" class="hidden xl:hidden absolute top-full left-0 w-full bg-white/98 backdrop-blur-xl border-b border-emerald-100 shadow-2xl px-4 py-4 space-y-1.5 max-h-[80vh] overflow-y-auto">
+    <button class="nav-tab active block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="home">Home</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="courses">Courses</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-orange-600 bg-orange-50/80 hover:bg-orange-100" data-tab="demo">Free Demo</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="gallery">Gallery</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="testimonials">Testimonials</button>
+    <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener" class="flex items-center justify-between w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-800 bg-emerald-50/60 hover:bg-emerald-100">
+      <span>Reviews</span>
+      <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
     </a>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="career">Career</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="donation">Donation</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="social">Social</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="portfolio">Portfolio</button>
+    <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50" data-tab="contact">Contact</button>
+    <div class="pt-2">
+      <a href="https://english-spur.github.io/Official-Website/index.html" target="_blank" rel="noopener" class="flex items-center justify-center w-full px-4 py-3 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm">
+        About English Spur
+      </a>
+    </div>
   </div>
 </header>
 
