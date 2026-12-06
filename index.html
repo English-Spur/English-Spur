@@ -771,25 +771,27 @@
 
   // ---- OTHER SITES GRID (PRO LEVEL) ----
   const sites = [
-    { name: 'Official Website', url: 'https://english-spur.github.io/Official-Website/', icon: '🌐' },
     { name: 'Admission Site', url: 'https://english-spur.github.io/admission-site/', icon: '🎓' },
     { name: 'Digital Store', url: 'https://english-spur.github.io/Official-Website/Digital%20Store.html', icon: '🛒' },
     { name: 'Quizzes and More..', url: 'https://english-spur.github.io/Official-Website/free%20resource.html', icon: '📝' },
+    { name: 'Donation', url: 'javascript:void(0)', onclick: "switchTab('donation')", icon: '❤️' },
     { name: 'Word Puzzle', url: 'https://english-spur.github.io/Word-Puzzle/', icon: '🧩' },
     { name: 'ES Radio', url: 'https://english-spur.github.io/ES-Radio/', icon: '📻' },
     { name: 'Word Safari', url: 'https://english-spur.github.io/Word-Safari/', icon: '🦁' },
     { name: 'L & W', url: 'https://english-spur.github.io/L-and-W/', icon: '📖' },
   ];
 
-  document.getElementById('homeSites').innerHTML = sites.map(s => `
-    <a href="${s.url}" target="_blank" rel="noopener" class="group flex flex-col items-center justify-center p-3 md:p-5 bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 hover:border-emerald-300 transition-all duration-300 text-center relative overflow-hidden">
+  document.getElementById('homeSites').innerHTML = sites.map(s => {
+    const isDonation = s.name === 'Donation';
+    return `
+    <a ${isDonation ? `onclick="${s.onclick}" style="cursor:pointer;"` : `href="${s.url}" target="_blank" rel="noopener"`} class="group flex flex-col items-center justify-center p-3 md:p-5 bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:-translate-y-1 hover:border-emerald-300 transition-all duration-300 text-center relative overflow-hidden">
       <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 to-lime-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
       <div class="w-10 h-10 md:w-14 md:h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-xl md:text-3xl mb-2 md:mb-3 group-hover:bg-emerald-100 group-hover:scale-110 transition-all duration-300">
         ${s.icon}
       </div>
       <span class="text-xs sm:text-sm font-bold text-slate-700 leading-tight group-hover:text-brand transition-colors">${s.name}</span>
     </a>
-  `).join('');
+  `}).join('');
 
   // ---- CONTACT WHATSAPP MESSAGE ----
   window.sendQuickMsg = (e) => {
