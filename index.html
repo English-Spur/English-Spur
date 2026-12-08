@@ -204,6 +204,7 @@
       <button class="nav-tab active text-[13px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="home">Home</button>
       <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="courses">Courses</button>
       <button class="nav-tab text-[13px] font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="demo">Free Demo</button>
+      <a href="certificate.html" class="text-[13px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-full transition whitespace-nowrap">Certificate</a>
       <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="gallery">Gallery</button>
       <button class="nav-tab text-[13px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap" data-tab="testimonials">Testimonials</button>
       <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener" class="text-[13px] font-semibold text-slate-600 hover:text-brand hover:bg-white px-3 py-1.5 rounded-full transition whitespace-nowrap inline-flex items-center gap-1">
@@ -247,6 +248,7 @@
     <button class="nav-tab active block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="home">Home</button>
     <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="courses">Courses</button>
     <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-orange-700 bg-orange-50 hover:bg-orange-100" data-tab="demo">Free Demo</button>
+    <a href="certificate.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100">Certificate</a>
     <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="gallery">Gallery</button>
     <button class="nav-tab block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-50" data-tab="testimonials">Testimonials</button>
     <a href="https://english-spur.github.io/student-review/" target="_blank" rel="noopener" class="flex items-center justify-between w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100">
@@ -921,6 +923,7 @@
     { name: 'Admission Site', url: 'https://english-spur.github.io/admission-site/', icon: '🎓' },
     { name: 'Digital Store', url: 'https://english-spur.github.io/Official-Website/Digital%20Store.html', icon: '🛒' },
     { name: 'Quizzes and More..', url: 'https://english-spur.github.io/Official-Website/free%20resource.html', icon: '📝' },
+    { name: 'Get Certificate', url: 'certificate.html', icon: '📜' },
     { name: 'Donation', url: 'javascript:void(0)', onclick: "switchTab('donation')", icon: '❤️' },
     { name: 'Word Puzzle', url: 'https://english-spur.github.io/Word-Puzzle/', icon: '🧩' },
     { name: 'ES Radio', url: 'https://english-spur.github.io/ES-Radio/', icon: '📻' },
@@ -931,7 +934,7 @@
   document.getElementById('homeSites').innerHTML = sites.map(s => {
     const isDonation = s.name === 'Donation';
     return `
-    <a ${isDonation ? `onclick="${s.onclick}" style="cursor:pointer;"` : `href="${s.url}" target="_blank" rel="noopener"`} class="group flex flex-col items-center justify-center p-4 md:p-6 glass rounded-[1.5rem] border border-white/60 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand/30 transition-all duration-300 text-center relative overflow-hidden">
+    <a ${isDonation ? `onclick="${s.onclick}" style="cursor:pointer;"` : `href="${s.url}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}`} class="group flex flex-col items-center justify-center p-4 md:p-6 glass rounded-[1.5rem] border border-white/60 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand/30 transition-all duration-300 text-center relative overflow-hidden">
       <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand to-accent opacity-0 group-hover:opacity-100 transition-opacity"></div>
       <div class="w-12 h-12 md:w-16 md:h-16 bg-white rounded-2xl flex items-center justify-center text-2xl md:text-4xl mb-3 md:mb-4 shadow-sm group-hover:bg-brand/5 group-hover:scale-110 transition-all duration-300 border border-slate-100">
         ${s.icon}
@@ -1123,14 +1126,11 @@
                       title: 'Free Demo Registration',
                       text: whatsappMessage
                   }).then(() => {
-                      // Share successful
                   }).catch((error) => {
                       console.log('Share failed', error);
-                      // Fallback to download
                       downloadPDF(doc, fileName);
                   });
               } else {
-                  // Fallback to download
                   downloadPDF(doc, fileName);
                   setTimeout(() => {
                       const encodedMsg = encodeURIComponent(whatsappMessage);
@@ -1138,7 +1138,6 @@
                   }, 1000);
               }
           } else {
-              // ডাউনলোড বাটন লজিক
               downloadPDF(doc, fileName);
           }
 
@@ -1155,7 +1154,6 @@
       });
   }
 
-  // Helper function for Downloading PDF
   function downloadPDF(doc, fileName) {
       const pdfBlob = doc.output('blob');
       const blobUrl = URL.createObjectURL(pdfBlob);
@@ -1174,7 +1172,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
-<!-- JAVASCRIPT -->
 <script>
   const firebaseConfig = {
     apiKey: "AIzaSyDcJopEnoZ_2vLsIWmSRc4OqoCurnItc38",
@@ -1191,7 +1188,6 @@
     db = firebase.firestore();
   } catch (e) { console.warn('Firebase config missing:', e); }
 
-  // ---- 1. LOAD GALLERY ----
   async function loadGallery() {
     const loading = document.getElementById('galleryLoading');
     const empty = document.getElementById('galleryEmpty');
@@ -1230,7 +1226,6 @@
     }
   }
 
-  // ---- 2. LOAD COURSES DYNAMICALLY ----
   async function loadCoursesFrontend() {
     const loading = document.getElementById('coursesLoading');
     const grid = document.getElementById('coursesGrid');
@@ -1287,7 +1282,6 @@
     return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); 
   }
 
-  // Fetch Data
   loadGallery();
   loadCoursesFrontend();
 </script>
