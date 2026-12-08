@@ -175,7 +175,7 @@
             <span id="hero-badge-text" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#059669]">Certificate Ready</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-[1.1]">
-            <span class="text-[#065F46]" id="hero-session-title">Spoken English</span><br />
+            <span class="text-[#065F46]" id="hero-session-title">English Spur</span><br />
             Certificate Ready
           </h1>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -190,8 +190,11 @@
             <i data-lucide="clock" class="w-6 h-6"></i>
           </div>
           <h2 class="text-base font-bold text-[#0F172A]">Certificate Issuing is Currently Paused</h2>
-          <p class="text-xs text-slate-600 font-bn leading-relaxed">
-            এই মুহূর্তে সার্টিফিকেট ইস্যু করা বন্ধ রয়েছে। সেশন শেষে ট্রেইনার চালু করলে এখান থেকেই আপনার সার্টিফিকেট সংগ্রহ করতে পারবেন।
+          <p class="text-xs sm:text-sm text-slate-700 font-bn leading-relaxed font-medium">
+            এই মুহূর্তে সার্টিফিকেট ইস্যু করা বন্ধ রয়েছে। অনুগ্রহ করে ইংলিশ স্পার ইনস্টিটিউট-এ <strong>9875340842</strong> নম্বরে যোগাযোগ করুন। ধন্যবাদ!
+          </p>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Certificate issuing is currently paused. Please contact English Spur Institute at <strong>9875340842</strong>. Thank you!
           </p>
         </div>
 
@@ -512,7 +515,7 @@
                   <p class="text-[10px] sm:text-xs text-slate-600 mt-1.5">
                     <span id="cert-description-prefix">for successfully completing the</span>
                     <strong id="cert-duration" class="text-[#064E3B]">4-Day Intensive</strong>
-                    <span>Spoken English Workshop</span>
+                    <span>Training Program</span>
                     <span class="text-slate-400 mx-1">•</span>
                     <span id="cert-venue" class="font-semibold text-[#065F46]">Online Live Workshop</span>
                   </p>
@@ -812,7 +815,7 @@
     function syncUI() {
       const { config } = state;
 
-      document.getElementById("hero-session-title").textContent = "Spoken English";
+      document.getElementById("hero-session-title").textContent = "English Spur";
       document.getElementById("hero-topic-display").textContent = config.sessionTitle;
       document.getElementById("hero-trainer-display").textContent = config.trainerName;
 
@@ -838,6 +841,7 @@
       document.getElementById("closed-overlay-card").classList.toggle("hidden", avail);
       document.getElementById("form-card-wrapper").classList.toggle("hidden", !avail || !isWeb);
       document.getElementById("registered-card-wrapper").classList.toggle("hidden", !avail || isWeb);
+      document.getElementById("certificate-section").classList.toggle("hidden", !avail);
 
       const statusPill = document.getElementById("portal-status-pill");
       const statusDot = document.getElementById("portal-status-dot");
@@ -1245,7 +1249,7 @@
 
       ctx.fillStyle = "#475569";
       ctx.font = "500 21px Inter, sans-serif";
-      ctx.fillText(`${state.config.certDescription} ${state.config.defaultDuration} Spoken English Workshop • ${state.config.defaultVenue}`, 800, 604 + textOffsetY);
+      ctx.fillText(`${state.config.certDescription} ${state.config.defaultDuration} Training Program • ${state.config.defaultVenue}`, 800, 604 + textOffsetY);
 
       // Left: Trainer Name (Once, Emerald Green, Clear Designation Below)
       ctx.fillStyle = "#065F46";
@@ -1456,14 +1460,14 @@
         state.activeMode = mode;
         const isWeb = mode === "webinar";
         document.getElementById("mode-btn-webinar").className = isWeb
-          ? "px-3 py-2.5 rounded-xl text-xs font-bold bg-[#065F46] text-white transition shadow-sm"
-          : "px-3 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-emerald-50 transition";
+          ? "px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-[#065F46] text-white transition shadow-sm text-center truncate"
+          : "px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:bg-emerald-50 transition text-center truncate";
         document.getElementById("mode-btn-registered").className = !isWeb
-          ? "px-3 py-2.5 rounded-xl text-xs font-bold bg-[#065F46] text-white transition shadow-sm"
-          : "px-3 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-emerald-50 transition";
+          ? "px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-[#065F46] text-white transition shadow-sm text-center truncate"
+          : "px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:bg-emerald-50 transition text-center truncate";
 
         document.getElementById("form-card-wrapper").classList.toggle("hidden", !isWeb || !state.config.certificatesAvailable);
-        document.getElementById("registered-card-wrapper").classList.toggle("hidden", isWeb);
+        document.getElementById("registered-card-wrapper").classList.toggle("hidden", isWeb || !state.config.certificatesAvailable);
         document.getElementById("webinar-cert-card").classList.toggle("hidden", !isWeb);
         document.getElementById("registered-cert-card").classList.toggle("hidden", isWeb);
         syncUI();
